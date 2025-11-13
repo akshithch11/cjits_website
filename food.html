@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="fstyle.css">
+</head>
+<body>
+    <main class="container">
+  <header class="app-header">
+    <h1>TasteFinder <span aria-hidden="true">🍽️</span></h1>
+    <p>Find your next delicious meal! Get inspired by our global flavors.</p>
+  </header>
+
+  <section class="controls-area">
+    <div class="search-group">
+      <label for="searchInput" class="visually-hidden">Search for a dish</label>
+      <input type="search" id="searchInput" placeholder="Search by dish name or cuisine (e.g., Taco, Italian)..." aria-label="Search for a dish or cuisine">
+      <button onclick="searchFood()" aria-label="Search">
+        <i class="fas fa-search"></i> Search
+      </button>
+    </div>
+
+    <div class="filter-group">
+      <label for="cuisineFilter">Cuisine:</label>
+      <select id="cuisineFilter" onchange="searchFood()">
+        <option value="">All Cuisines</option>
+        <option value="Italian">Italian</option>
+        <option value="Japanese">Japanese</option>
+        <option value="American">American</option>
+        <option value="Indian">Indian</option>
+        </select>
+      
+      <label for="sortOrder">Sort By:</label>
+      <select id="sortOrder" onchange="searchFood()">
+        <option value="name-asc">Name (A-Z)</option>
+        <option value="name-desc">Name (Z-A)</option>
+      </select>
+    </div>
+  </section>
+  
+  <hr>
+
+  <section class="results-container" id="results" aria-live="polite">
+    <p class="placeholder">Search above or use the filters to find some yummy dishes!</p>
+  </section>
+  
+  <footer class="app-footer">
+    <p>&copy; 2025 TasteFinder App Demo</p>
+  </footer>
+</main>
+<script src="fjs.js"></script>
+</body>
+</html>

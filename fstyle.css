@@ -1,0 +1,239 @@
+/* --- Global Variables --- */
+:root {
+  --primary-color: #ff6347; /* Tomato Red - Action/Highlight */
+  --secondary-color: #1e293b; /* Dark Blue/Gray - Text/Background contrast */
+  --accent-color: #34d399; /* Green - Success/Subtle highlight */
+  --bg-color: #f7f9fc; /* Light, subtle background */
+  --card-bg: #ffffff;
+  --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Base Styles --- */
+body {
+  font-family: 'Inter', 'Arial', sans-serif; /* Use a modern font stack */
+  margin: 0;
+  padding: 15px; /* Slightly less padding on body */
+  background-color: var(--bg-color);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* --- Container and Header --- */
+.container {
+  /* Renamed from .container to main.container for HTML semantic match */
+  width: 100%;
+  max-width: 1100px; /* Increased max width for more space */
+  background: var(--card-bg);
+  border-radius: 16px; /* Slightly more rounded */
+  box-shadow: var(--shadow-light);
+  padding: 40px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2e8f0; /* Lighter, cleaner separator */
+}
+
+.app-header h1 {
+  color: var(--secondary-color);
+  margin: 0;
+  font-size: 3em;
+  letter-spacing: -0.5px;
+}
+
+.app-header p {
+  color: var(--secondary-color);
+  opacity: 0.7;
+  font-size: 1.1em;
+}
+
+/* --- Controls Area (New Section) --- */
+.controls-area {
+  margin-bottom: 30px;
+}
+
+/* Search Group Styling */
+.search-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#searchInput {
+  flex-grow: 1;
+  padding: 14px 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px; /* Consistent rounding */
+  font-size: 1.05em;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#searchInput:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(255, 99, 71, 0.2); /* Focus ring effect */
+  outline: none;
+}
+
+.search-group button {
+  /* Inherits button styling from below, but with a specific height */
+  padding: 10px 25px; 
+}
+
+/* Filter Group Styling */
+.filter-group {
+  display: flex;
+  flex-wrap: wrap; /* Allows wrapping on small screens */
+  gap: 15px 30px;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.filter-group label {
+  font-weight: 600;
+  color: var(--secondary-color);
+  font-size: 0.95em;
+}
+
+.filter-group select {
+  padding: 10px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: var(--card-bg);
+  cursor: pointer;
+  appearance: none; /* Remove default select styling */
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"><path fill="%231e293b" d="M7 10l5 5 5-5z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  min-width: 150px;
+}
+
+/* --- Shared Button Styles --- */
+.search-group button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 600;
+  transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-group button i {
+    font-size: 1.1em;
+}
+
+.search-group button:hover {
+  background-color: #e65c3c;
+  box-shadow: 0 4px 10px rgba(255, 99, 71, 0.3);
+}
+
+.search-group button:active {
+  transform: scale(0.98);
+}
+
+/* --- Results and Cards --- */
+.results-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Increased card size */
+  gap: 25px;
+  padding-top: 10px;
+}
+
+.food-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow-light);
+  overflow: hidden;
+  text-align: left; /* Changed alignment for better reading */
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid #f0f4f8;
+}
+
+.food-card:hover {
+  transform: translateY(-8px); /* More pronounced lift */
+  box-shadow: var(--shadow-hover);
+}
+
+.food-card img {
+  width: 100%;
+  height: 200px; /* Increased image height */
+  object-fit: cover;
+}
+
+.food-info {
+  padding: 20px;
+}
+
+.food-info h3 {
+  margin-top: 0;
+  margin-bottom: 5px;
+  color: var(--secondary-color);
+  font-size: 1.4em;
+}
+
+.food-info p {
+  font-size: 0.9em;
+  color: #64748b; /* Slate gray for body text */
+  margin-bottom: 5px;
+}
+
+.food-info p strong {
+    color: var(--primary-color);
+}
+
+.placeholder {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #94a3b8;
+  padding: 60px;
+  font-size: 1.1em;
+}
+
+/* --- Footer (New Section) --- */
+.app-footer {
+    text-align: center;
+    padding-top: 25px;
+    margin-top: 30px;
+    border-top: 1px solid #e2e8f0;
+    color: #94a3b8;
+    font-size: 0.9em;
+}
+
+/* --- Responsiveness (Mobile Fixes) --- */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+  
+  .app-header h1 {
+    font-size: 2.2em;
+  }
+
+  .search-group {
+    flex-direction: column; /* Stack search input and button */
+  }
+
+  .filter-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .filter-group select {
+      width: 100%; /* Make select full width on mobile */
+      min-width: unset;
+  }
+
+  .food-card img {
+      height: 180px;
+  }
+}
